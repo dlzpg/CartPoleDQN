@@ -6,7 +6,7 @@ The whole agent lives in a single file, `cartpole_dqn.py`, and is meant to be ea
 
 ## About this project
 
-This repository is a **study project** created to understand how **Deep Q-Networks (DQN)** and **reinforcement learning** work in practice. It is not a production-ready library or a benchmark: the goal is to implement the core ideas (a Q-network, exploration, experience replay, target networks and the Bellman update) from scratch, keep the code small and heavily commented, and see how each piece affects learning on a simple problem.
+This repository is a **study project** created to understand how **Deep Q-Networks (DQN)** and **reinforcement learning** work in practice. The goal is to implement the core ideas (a Q-network, exploration, experience replay, target networks and the Bellman update) from scratch, keep the code and see how each piece affects learning on a simple problem.
 
 ## Features
 
@@ -57,7 +57,7 @@ Resuelto en 230 episodios
 Mejor evaluacion: 500.0 | modelo guardado en cartpole_dqn.pt
 ```
 
-*(Numbers are illustrative; results vary between runs. Log messages are in Spanish.)*
+*(Numbers are illustrative; results vary between runs.)*
 
 ## The environment
 
@@ -70,7 +70,37 @@ Mejor evaluacion: 500.0 | modelo guardado en cartpole_dqn.pt
 | **Reward** | +1 for every step the pole stays upright |
 | **Episode ends** | Pole falls past ~12°, cart leaves the track (*terminated*), or 500 steps are reached (*truncated*) |
 
-The maximum score is therefore **500**.
+## Hyperparameters
+
+All hyperparameters are constants at the top of `cartpole_dqn.py`.
+
+| Name | Default | Description |
+|---|---|---|
+| `EPISODES` | 1000 | Maximum number of training episodes |
+| `GAMMA` | 0.99 | Discount factor |
+| `LR` | 3e-4 | Adam learning rate |
+| `BATCH_SIZE` | 128 | Transitions per gradient update |
+| `BUFFER_SIZE` | 100,000 | Replay buffer capacity |
+| `HIDDEN` | 256 | Neurons per hidden layer |
+| `EPS_START` | 1.0 | Initial exploration rate |
+| `EPS_END` | 0.01 | Minimum exploration rate |
+| `EPS_DECAY` | 0.99 | Epsilon multiplier applied each episode |
+| `TAU` | 0.005 | Soft-update rate of the target network |
+| `SOLVED_SCORE` | 490 | Mean evaluation score at which training stops |
+| `EVAL_EVERY` | 10 | Episodes between evaluations |
+| `EVAL_EPISODES` | 10 | Episodes per evaluation |
+| `LOG_WINDOW` | 50 | Window for the printed training average |
+| `MODEL_PATH` | `cartpole_dqn.pt` | Where the best model is saved |
+
+## Code structure
+
+| Function | Purpose |
+|---|---|
+| `make_network` | Builds the MLP Q-network |
+| `to_tensor` | Converts data to a tensor on the right device |
+| `evaluate` | Runs greedy episodes and returns the mean score |
+| `train` | Main DQN training loop |
+| `watch` | Loads the saved model and renders 5 episodes |
 
 ## How it works
 
@@ -131,35 +161,3 @@ Training scores are noisy because of exploration, so every 10 episodes the polic
 
 - If the evaluation score is the best so far, the weights are saved to `cartpole_dqn.pt`.
 - If the evaluation score is at least `490`, the task is considered solved and training stops.
-
-## Hyperparameters
-
-All hyperparameters are constants at the top of `cartpole_dqn.py`.
-
-| Name | Default | Description |
-|---|---|---|
-| `EPISODES` | 1000 | Maximum number of training episodes |
-| `GAMMA` | 0.99 | Discount factor |
-| `LR` | 3e-4 | Adam learning rate |
-| `BATCH_SIZE` | 128 | Transitions per gradient update |
-| `BUFFER_SIZE` | 100,000 | Replay buffer capacity |
-| `HIDDEN` | 256 | Neurons per hidden layer |
-| `EPS_START` | 1.0 | Initial exploration rate |
-| `EPS_END` | 0.01 | Minimum exploration rate |
-| `EPS_DECAY` | 0.99 | Epsilon multiplier applied each episode |
-| `TAU` | 0.005 | Soft-update rate of the target network |
-| `SOLVED_SCORE` | 490 | Mean evaluation score at which training stops |
-| `EVAL_EVERY` | 10 | Episodes between evaluations |
-| `EVAL_EPISODES` | 10 | Episodes per evaluation |
-| `LOG_WINDOW` | 50 | Window for the printed training average |
-| `MODEL_PATH` | `cartpole_dqn.pt` | Where the best model is saved |
-
-## Code structure
-
-| Function | Purpose |
-|---|---|
-| `make_network` | Builds the MLP Q-network |
-| `to_tensor` | Converts data to a tensor on the right device |
-| `evaluate` | Runs greedy episodes and returns the mean score |
-| `train` | Main DQN training loop |
-| `watch` | Loads the saved model and renders 5 episodes |
